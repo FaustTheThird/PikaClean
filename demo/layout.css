@@ -1,0 +1,56 @@
+* {box-sizing:border-box}
+body {margin:0;background:#222428;color:#f5f6f7;font:16px/1.45 "Segoe UI",sans-serif}
+a {color:inherit;text-decoration:none}
+button {border:none;background:none;cursor:pointer;font:inherit;color:inherit;padding:0}
+svg {fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:24px;height:24px}
+.header__main {background:#292c31}
+.header__inner {display:flex;align-items:center;margin:auto;width:min(1180px,93%);height:clamp(64px,5.6vw,86px);gap:clamp(32px,5vw,84px)}
+.demo-title,.header__wrapper,.header-right-menu,.story__user,.story__user-info-group,.story__footer,.story__footer a {display:flex;align-items:center}
+.demo-title {font-size:clamp(18px,1.8vw,26px);font-weight:700;letter-spacing:-.5px;gap:11px;white-space:nowrap}
+.demo-title span {font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:650;border:1px solid #78c7d052;padding:3px 7px;border-radius:5px;color:#a6e2eb;background:#22373f}
+.header__wrapper {gap:clamp(18px,2.6vw,41px);height:100%;font-size:clamp(16px,1.3vw,20px)}
+.header__wrapper a {height:100%;display:flex;align-items:center}
+.header__wrapper a[aria-current] {font-weight:700}
+.header-right-menu {gap:clamp(20px,2.3vw,36px);margin-left:auto}
+.avatar {display:inline-flex;align-items:center;justify-content:center;width:clamp(36px,3vw,46px);aspect-ratio:1;border-radius:100%;font-size:23px;background:#4d6780}
+.landscape {background:#143344 url('concept.png') center / cover}
+.story__user .avatar {font-size:clamp(12px,1vw,15px);font-weight:700;color:white}
+.fox {background:linear-gradient(140deg,#b65531,#7d2c20)}
+.radio {background:linear-gradient(140deg,#4267ac,#38386d)}
+.app__inner {width:min(1180px,94%);margin:0 auto;display:grid;grid-template-columns: minmax(0,1fr) 300px;gap:20px}
+.main,.sidebar_right {min-width:0;padding:20px 0}
+article.story {display:flex;border-radius:6px;margin-bottom:16px;background:#2e3135}
+.story__main {flex:1;min-width:0;padding:20px}
+.story__left {padding-top:10px;width:62px;background:#282c30}
+.story__user {gap:12px;min-height:44px}
+.story__user-info-group {gap:4px;flex-wrap:wrap}
+.story__user-link {font-weight:650;font-size:clamp(16px,1.25vw,19px)}
+.story__user time {color:#bfc3cc;margin-left:10px}
+.story__user-labels:not(:empty) {color:#96d658}
+.story__dots {position:absolute;right:0;top:2px;width:28px;height:28px}
+.story__header {position:relative}
+.story__rating-block {display:grid;justify-items:center;gap:13px;font-weight:600}
+.story__rating-block button{width:32px;height:27px;display:grid;place-items:center}
+.story__rating-block button:before {content:"";width:12px;height:12px;border-top:2px solid currentColor;border-left:2px solid currentColor;transform:rotate(45deg);display:block}
+.story__rating-block .story__rating-down:before {transform:rotate(225deg)}
+.story__rating-block {color:#b4bac2;font-size:20px}
+.story__rating-up[aria-pressed="true"],.story__rating-block:has(.story__rating-up[aria-pressed="true"]) .story__rating-count {color:#91d969}
+.story__rating-down[aria-pressed="true"],.story__rating-block:has(.story__rating-down[aria-pressed="true"]) .story__rating-count {color:#ff826e}
+.story__rating-block button[aria-pressed="true"] {background-color:color-mix(in srgb,currentColor 14%,transparent);border-radius:8px}
+.story__title {font-size:24px;line-height:1.25}
+.story-block_type_image {margin:17px 0 0;border-radius:12px;aspect-ratio:1.73;background:#143344 url('concept.png') center / cover no-repeat}
+.story__tags {margin:14px 0;display:flex;gap:20px;color:#b8c2c8;flex-wrap:wrap}
+.story__collapsed-tags-container {display:flex;gap:18px;flex-wrap:wrap}
+.story__footer {padding:17px 0;gap:32px;font-size:clamp(14px,1.15vw,18px)}
+.story__footer a {gap:10px}
+.story__footer svg {width:22px;height:22px}
+.story__footer .save {margin-left:auto}
+.story__footer button {display:flex;gap:8px;align-items:center}
+.story__footer button[aria-pressed=true]{color:#98dc72}
+#branding_ad_header,#ya-one-tap-container,.ny27-countdown,.mini-profile,.demo-end {padding:20px;text-align:center;background:#343947}
+#ya-one-tap-container {position:fixed;right:16px;bottom:16px}
+.popup {position:fixed;top:100px;left:20%;z-index:10}
+.mini-profile {border:1px solid #6e7789;border-radius:14px;min-width:220px}
+.demo-end {font-size:14px;line-height:1.45;background:transparent;color:#a8b1bd}
+@media(max-width:1079px){.app__inner{display:block}.header__wrapper a:nth-child(n+3){display:none}.header-right-menu>svg{display:none}}
+@media(max-width:650px){.header__wrapper{display:none}.story__user time{display:none}.story__footer {gap:12px}.story__footer a:nth-child(2){font-size:0;gap:0}.story__user-info-group{font-size:13px}.avatar{max-width:28px}}

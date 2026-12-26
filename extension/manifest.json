@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "PikaClean",
+  "version": "4.5.0",
+  "message_serialization": "structured_clone",
+  "description": "Локальные фильтры для ленты Пикабу, настройки чтения и чёрный список авторов.",
+  "permissions": ["storage", "offscreen"],
+  "optional_permissions": ["downloads"],
+  "optional_host_permissions": ["https://*.pikabu.ru/*"],
+  "options_page": "center.html",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": {
+    "default_title": "Открыть PikaClean на Пикабу"
+  },
+  "background": { "service_worker": "action.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://pikabu.ru/*"],
+      "run_at": "document_start",
+      "css": ["site.css","reading.css","reactions.css","tools.css","library.css","reader.css","discussion.css","flow.css","look.css"],
+      "js": ["rules.js","cards.js","neuro.js","ratings.js","tools.js","reactions.js","criteria.js","library.js","reader.js","discussion.js","smart.js","reputation.js","filters.js","design.js","audit.js","advanced.js","backup.js","features.js","health.js","groups.js","insights.js","reading.js","flow.js","media-inline.js","media-video.js","media-record.js","media-video-ui.js","media-segment-url.js","media-manifest.js","media-stream-ui.js","media-sources.js","media-marks.js","media-hover.js","media.js","panel.js","controls.js","feed.js","main.js"]
+    }
+  ]
+}

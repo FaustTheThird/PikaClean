@@ -1,0 +1,14 @@
+node_modules/
+verification/
+test-results/
+playwright-report/
+tests/.pc-*/
+*.zip
+*.crx
+*.pem
+*.key
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db

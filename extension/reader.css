@@ -1,0 +1,31 @@
+/* No guessed vote from the total, arrow hover or click. Only let Pikabu
+   reveal the result when it reports the user's own vote. */
+html[data-pc-on][data-pc-blind-vote] :is(.stories-feed__container,.page-story__story) > article.story:not(:is(
+  [data-user-vote="1"],[data-user-vote="-1"],[data-my-vote="1"],[data-my-vote="-1"]
+)):not(:has(> .story__left .story__rating-block :is(
+  .story__rating-up[aria-pressed="true"],.story__rating-down[aria-pressed="true"],
+  .story__rating-up_active,.story__rating-down_active,
+  .story__rating-up.active,.story__rating-down.active,
+  .story__rating-up_selected,.story__rating-down_selected
+))):not(:has(> .story__left :is(
+  .story__rating-block_voted-up,.story__rating-block_voted-down,
+  .story__rating-block[data-user-vote="1"],.story__rating-block[data-user-vote="-1"]
+))) {
+  & > .story__left .story__rating-count,
+  & > .story__main :is(
+    .story__emotions,.story__reactions,.story-reactions,.story__rating-count,
+    [data-role="story-reactions"],[data-role="reactions"],
+    [class*="reactions-widget__host"],[class*="story-reactions__host"],
+    [class*="reactions-list__host"],[class*="emoji-reactions__host"]
+  ):not(:is(.comment,.comments,.story__content-inner,.story-block,blockquote) *) {
+    visibility:hidden!important;
+    opacity:0!important;
+    pointer-events:none!important;
+  }
+}
+html[data-pc-on] .stories-feed__container > article.story[data-pc-key-target] {
+  outline:2px solid #9edd76!important;
+  outline-offset:2px!important;
+}
+html[data-pc-reader-open] { overflow:hidden!important; scrollbar-gutter:stable }
+html [data-pc-ui="reader"] { display:contents!important }

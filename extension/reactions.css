@@ -1,0 +1,52 @@
+/* Keep native controls and click targets. Only their paint changes. */
+html[data-pc-on] .story__emotions button.emotion-btn[data-pc-reaction-native] > svg.icon {
+  display:none !important;
+}
+html[data-pc-on] .story__emotions button.emotion-btn[data-pc-reaction-native]::before {
+  content:attr(data-pc-reaction-native) / "" !important;
+  display:inline-grid!important;place-items:center;vertical-align:middle;
+  flex:none;width:18px;height:16px;margin-inline-end:3px;
+  pointer-events:none!important;font:16px/1 "Segoe UI Emoji", sans-serif!important;
+}
+[data-pc-reaction-text] {
+  position: relative !important;
+  -webkit-text-fill-color: transparent !important;
+}
+[data-pc-reaction-text]::after {
+  content: attr(data-pc-reaction-text) / "" !important;
+  -webkit-text-fill-color: currentColor !important;
+  position: absolute !important;
+  inset: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+}
+[data-pc-reaction-leading] { font-size: 0 !important }
+[data-pc-reaction-leading]::before {
+  content: attr(data-pc-reaction-leading) / "" !important;
+  font: 16px/1 "Segoe UI Emoji", sans-serif !important;
+  pointer-events: none !important;
+}
+:where([data-pc-reaction-leading] > *) { font-size: 14px }
+/* On older builds without scoped anchors keep the original image visible. */
+@supports (anchor-scope: --pc-reaction) {
+  [data-pc-reaction-overlay] {
+    position: relative !important;
+    anchor-scope: --pc-reaction;
+  }
+  [data-pc-reaction-origin] {
+    anchor-name: --pc-reaction;
+    opacity: 0 !important;
+  }
+  [data-pc-reaction-overlay]::after {
+    content: attr(data-pc-reaction-overlay) / "" !important;
+    position: absolute !important;
+    position-anchor: --pc-reaction;
+    left: anchor(center) !important;
+    top: anchor(center) !important;
+    transform: translate(-50%, -50%) !important;
+    font: 16px/1 "Segoe UI Emoji", sans-serif !important;
+    pointer-events: none !important;
+  }
+}

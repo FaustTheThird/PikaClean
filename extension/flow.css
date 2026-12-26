@@ -1,0 +1,8 @@
+/* Keep the exact occupied border box while the original resource is released. */
+html[data-pc-on] .stories-feed__container .story-block_type_image img[data-pc-parked]:not([src],[srcset]) {
+  box-sizing:border-box!important;
+  width:var(--pc-image-w)!important;
+  height:var(--pc-image-h)!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}

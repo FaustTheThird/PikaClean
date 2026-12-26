@@ -1,0 +1,22 @@
+/* Only previously measured, distant text/media blocks. Keep the voting rail,
+   byline, loading marker and all native feed geometry in normal layout. */
+html[data-pc-fast] .stories-feed__container > article.story > .story__main > .story__content-wrapper > .story__content:not(:has(video,iframe,form,[contenteditable=true])) {
+  contain:layout;
+}
+html[data-pc-on] .story__content[data-pc-distant] {
+  content-visibility:auto;
+  contain-intrinsic-block-size:auto var(--pc-block-size, 0px);
+}
+html[data-pc-on] .stories-feed__container > article.story[data-pc-mode="collapse"] > .story__main > :not(.story__header,[data-pc-ui="reason"]) {display:none!important}
+html[data-pc-on] [data-pc-ui="reason"] {
+  display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;
+  padding:10px 14px;margin:12px 0;border-radius:12px;
+  font:14px/1.45 "Segoe UI",sans-serif;background:color-mix(in srgb,#8dc764 12%,transparent);
+  color:inherit;overflow-wrap:anywhere;
+}
+html[data-pc-on] [data-pc-ui="reason"] span {flex:1 1 160px}
+html[data-pc-on] [data-pc-ui="reason"] button {
+  background:#273b29;color:#bbf599;font:600 14px/1.4 "Segoe UI",sans-serif;
+  padding:6px 12px;border:0;border-radius:8px;cursor:pointer
+}
+html[data-pc-on] [data-pc-ui="reason"] button:hover {background:#33533b}

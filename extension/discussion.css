@@ -1,0 +1,24 @@
+html[data-pc-gallery-open] { overflow:hidden!important; scrollbar-gutter:stable }
+html [data-pc-ui="gallery"] { display:contents!important }
+html [data-pc-ui="thread-nav"]:not([hidden]) {
+  display:block!important;
+  position:sticky!important;
+  top:76px;
+  margin:8px 0 16px;
+  z-index:12;
+}
+html[data-pc-on] .comment[data-pc-new-comment] > .comment__body,
+html[data-pc-on] .comment[data-pc-new-comment] > .comment__content {
+  box-shadow:inset 3px 0 #9cda76!important;
+  background-color:#91cf7215!important;
+  padding-inline-start:12px;
+}
+html[data-pc-on] .comment[data-pc-selected-comment] > .comment__body,
+html[data-pc-on] .comment[data-pc-selected-comment] > .comment__content {
+  outline:2px solid #8cc9ee!important;
+  outline-offset:3px;
+  border-radius:6px;
+}
+html[data-pc-on] .comment[data-pc-fold-reply]:not(:has(form,textarea,[contenteditable=true],input,[role=textbox])) {
+  display:none!important;
+}

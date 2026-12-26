@@ -1,0 +1,6 @@
+# Preserve byte identity between the packaged extension and a Git checkout.
+extension/** -text
+*.png binary
+*.md text eol=lf
+*.cjs text eol=lf
+tooling/*.js text eol=lf

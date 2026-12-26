@@ -1,0 +1,310 @@
+/* Native Pikabu elements stay in place. All site styling is reversible. */
+/* Keep the dimensions of each new card while its metadata arrives. The
+   explicit post page and the feed container itself never get this treatment. */
+html[data-pc-starting] .stories-feed__container > :is(article.story,div,section,aside):not(:has(.stories-feed__container)),
+html[data-pc-on] .stories-feed__container > article.story[data-pc-pending]:not(:has(.stories-feed__container)) {
+  visibility:hidden!important;opacity:0!important;pointer-events:none!important;
+}
+html[data-pc-on] :is(
+  .stories-feed__container > article.story,
+  .stories-feed__container > .feed-games-carousel,
+  .sidebar__inner .sidebar-block_placeholder,
+  .sidebar-block__content_menu a.pkb-sidebar-item,
+  .header-right-menu .promo-button__marked
+)[data-pc-hidden]:not(:has(.stories-feed__container)),
+html[data-pc-neuro] [data-pc-neuro-ui="feed"]:not(:has(article,.story__header,.stories-feed__container,.comment,.comments,nav)),
+html [data-pc-ui][hidden] { display: none !important }
+html[data-pc-on] { --pc-marker-height:96px }
+html[data-pc-on] [data-pc-ui="continuation"] {
+  display:block;position:relative;box-sizing:border-box;margin-bottom:16px;
+}
+/* Stop borrowing the marker's space as soon as the site replaces it. */
+html[data-pc-on] :is(.stories-feed,.stories-feed__container):has(article.story.last-story:is([data-pc-hidden],[data-pc-neuro-ui="feed"])) + [data-pc-ui="continuation"][data-pc-over-marker] {
+  margin-top:calc(-1 * var(--pc-marker-height));
+}
+/* Pikabu uses the final story as a loading placeholder. Preserve boxes on
+   the article, its main column and the native skeleton, even for a rejected
+   author. Hide the contents without removing the scroll target. */
+html[data-pc-on] .stories-feed__container > article.story.last-story:is([data-pc-hidden],[data-pc-neuro-ui="feed"]):not(:has(.stories-feed__container)) {
+  display:block!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;
+  min-height:0!important;height:var(--pc-marker-height)!important;max-height:var(--pc-marker-height)!important;overflow:clip!important;
+  padding:0!important;margin:0!important;border:none!important;
+  & > :not(.story__main), & > .story__main > :not(.story-skeleton) { display:none!important }
+  & > .story__main, & > .story__main > .story-skeleton {
+    display:block!important;height:100%!important;padding:0!important;margin:0!important;border:none!important;
+  }
+}
+/* A native loading placeholder below the fold may have no story to filter.
+   Keep it invisible while it crosses the viewport, then restore its layout. */
+html[data-pc-on] .stories-feed__container > article.story.last-story[data-pc-rearm] {
+  translate:0 var(--pc-marker-shift,-200vh)!important;transition:none!important;
+  visibility:hidden!important;opacity:0!important;pointer-events:none!important;
+}
+html[data-pc-on][data-pc-onetap] body > #ya-one-tap-container,
+html[data-pc-on][data-pc-festive] .sidebar__inner > .ny27-countdown,
+html[data-pc-on][data-pc-festive] .app > .app__ny27-snow,
+html[data-pc-ads] .page-story__before-comments > .ads-under-post.ads-placeholder:not(:has(article,.comment,.comments,form)),
+html[data-pc-on][data-pc-ads] .header_with-ads > a:has(> #branding_ad_header) {
+  display: none !important;
+}
+/* Hide the fundraising slot before its widget mounts. The role also works
+   if the site renders the widget directly, without the outer story block. */
+html[data-pc-donations] article.story :is(.story-block_type_fundraising,[data-role="fundraising-widget"]):not(.comment *,.comments *,blockquote *,pre *,code *,[contenteditable="true"] *) {
+  display:none!important;
+}
+/* Collapse an exclusively game-related block. Keep any unrelated siblings. */
+html[data-pc-sidebargames] .sidebar__inner > .sidebar-block:has(> .sidebar-block__content:only-child > article.sidebar-game:only-child),
+html[data-pc-sidebargames] .sidebar__inner .sidebar-block__content > article.sidebar-game,
+html[data-pc-sidebargames] .sidebar-block__content_menu > a.pkb-sidebar-item:is([href^="https://games.pikabu.ru/"],[href="https://games.pikabu.ru"],[href^="//games.pikabu.ru/"]) {
+  display:none!important;
+}
+/* The coupon widget is mounted asynchronously, between two articles. The
+   generated suffix changes. Match the list and the service link together. */
+html[data-pc-ads] .stories-feed__container > div:has(> section:only-child > header a[href*="//promokod.pikabu.ru"]):has(> section > div > [class*="pkb-coupon-block__host--"]):not(:has(article, .stories-feed__container, .comment)),
+html[data-pc-ads] :is(.stories-feed__container, .stories-feed__container > div) > section:has(> header a[href*="//promokod.pikabu.ru"]):has(> div > [class*="pkb-coupon-block__host--"]):not(:has(article, .stories-feed__container, .comment)),
+html[data-pc-ads] .sidebar-block__content_menu > .promocodes-menu:has(a[href*="//promokod.pikabu.ru"]),
+html[data-pc-ads] .sidebar-footer .sidebar-block-links__col > a[href^="https://promokod.pikabu.ru/"] {
+  display:none!important;
+}
+/* The photo carousel has its own feed slot. Match both types of links,
+   independent of the title, button text and generated class suffixes. */
+html[data-pc-neuro] .stories-feed__container > div:has(> div:only-child > [class*="carousel-c__host--"] a[class*="neuro-template-card__host--"][href^="https://neuro.pikabu.ru/"]):has(> div > [class*="carousel-c__host--"] a[class*="pkb-neuro-btn__host--"][href^="https://neuro.pikabu.ru/"]):not(:has(article,.story__content,.comment,.comments,form,nav,.stories-feed__container)):not(.comment,.comments,.story__content,article *,blockquote *) {
+  display:none!important;
+}
+/* The tag and story promos mount in stages. The otherwise empty wrapper
+   before the comments carries its own margin. Never hide the nav anchor. */
+html[data-pc-neuro] .page-story__before-comments > div:has(> [class*="try-neuro__host--"]:only-child):not(:has(article,.comment,.comments,.comments__nav-point,form)),
+html[data-pc-neuro] :is(.page-story__before-comments,.stories-search_tags-page) [class*="try-neuro__host--"]:not(:is(.comment *,.story__content-inner *,blockquote *)):not(:has(article,.comments,form,.stories-feed__container)),
+html[data-pc-neuro] [class*="try-neuro__host--"]:has(> [class*="try-neuro__button--"]):not(:is(.comment *,.story__content-inner *,blockquote *)):not(:has(article,.comments,form,.stories-feed__container)) {
+  display:none!important;
+}
+/* The sticky button can move outside the header. Hide its mount and the
+   standalone pieces by name, never by position, colour or the star icon. */
+html[data-pc-neuro] :is(.story-neuro-fab, .story-neuro-fab__sentinel, .story-neuro-fab__btn),
+html[data-pc-neuro] .story__header button:is([title="Действия с Нейро"], [aria-label="Действия с Нейро"]),
+html[data-pc-neuro] .story__header button:has(svg.icon--ui-kit__logo-neuro-outline_m, use[*|href="#icon--ui-kit__logo-neuro-outline_m"]),
+html[data-pc-neuro] [data-pc-neuro-ui="window"]:not(.story__content-wrapper *, .comment *, .story__title *):not(:has(article, .stories-feed__container, .story__main, .story__dots, .comment)) {
+  display:none!important;
+}
+html.ny27theme[data-pc-festive] .header__main::before,
+html.ny27theme[data-pc-festive] .header .logo__image > svg.icon--ui__pikabu {
+  background-image: none !important;
+}
+html.ny27theme[data-pc-festive] .header .logo__image > svg.icon--ui__pikabu > use {
+  display: inline !important;
+}
+html[data-pc-ads] .header_with-ads:has(> a > #branding_ad_header) {
+  height: auto !important;min-height: 0 !important;
+  padding-top: 0 !important;margin-top: 0 !important;background-image:none !important;
+}
+html[data-pc-ads] .header_with-ads:has(> a > #branding_ad_header) > .header__main {
+  margin-top: 0 !important;
+}
+html [data-pc-ui="panel"] {
+  display:block;position:relative;width:100%;margin:0 0 16px;box-sizing:border-box;
+  z-index:2;min-width:0;align-self:start;
+}
+html [data-pc-ui="panel"][data-pc-floating] {
+  position:fixed !important;inset:auto 18px 20px auto !important;
+  width:min(386px, calc(100vw - 36px)) !important;z-index:2147483645 !important;
+  border-radius:18px;box-shadow:0 14px 54px #0007;margin:0;
+}
+html [data-pc-ui="launcher"] {position:fixed;right:18px;bottom:22px;z-index:2147483644}
+html [data-pc-ui="flyout"] {position:static;width:0;height:0;display:block}
+@media (prefers-reduced-motion:no-preference) {
+  html [data-pc-ui="launcher"]:not([hidden]),
+  html [data-pc-ui="panel"][data-pc-floating]:not([hidden]) {
+    animation:pc-open .18s cubic-bezier(.2,.72,.24,1);
+  }
+  @keyframes pc-open { from { opacity:0; translate:0 6px } }
+}
+html[data-pc-on] .story__header:has(> [data-pc-ui="card"]) {
+  position:relative!important;
+  --pc-action-top:15px;--pc-action-end:23px;--pc-action-gap:72px;
+}
+html[data-pc-neuro] .story__header:has(> [data-pc-ui="card"]) {--pc-action-gap:36px}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"])[data-pc-neuro] .story__header:has(> [data-pc-ui="card"]) {
+  --pc-action-top:0px;--pc-action-end:0px;
+  & > .story__dots {top:0!important;right:0!important}
+}
+html[data-pc-on] .story__header:has(> [data-pc-ui="card"]):not(:has(.story__dots)) {--pc-action-gap:0px}
+html[data-pc-on] .story__header > [data-pc-ui="card"] {
+  display:block;position:absolute;inset:var(--pc-action-top) calc(var(--pc-action-end) + var(--pc-action-gap)) auto auto;z-index:2;
+  width:30px;height:30px;line-height:1;
+}
+html[data-pc-on] .story__header:has(> [data-pc-ui="card"]) > .story__user {
+  box-sizing:border-box;max-width:calc(100% - var(--pc-action-gap) - 40px);
+}
+html[data-pc-on] [data-pc-ui="rating"] {
+  color:inherit;opacity:.82;vertical-align:baseline;
+  font:500 14px/1.3 "Segoe UI",sans-serif;white-space:nowrap;margin-inline:8px;
+}
+html[data-pc-skin="minimal"] .app__inner:has(> .main) > .sidebar_right {display:none!important}
+html[data-pc-skin="minimal"] .app__inner:has(> .main) {width:min(900px,96%)!important;max-width:none!important;margin-inline:auto!important;display:block!important}
+html[data-pc-skin="minimal"] .app__inner > .main {width:100%!important;float:none!important;margin:0!important}
+
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) {
+  --pc-base:#0f1215; --pc-card:#191d21; --pc-head:#13171a;
+  --pc-fg:#f2f5f6; --pc-secondary:#bdc7d0; --pc-muted:#a8b3bd;
+  --pc-accent:#a1e77c; --pc-stroke:#343b42; --pc-line:#30373d;
+  --pc-radius:18px; --pc-gap:20px; --pc-font:"Segoe UI",Arial,sans-serif;
+  background-color:var(--pc-base)!important;
+  color-scheme:dark;
+}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) [data-pc-ui="rating"] {
+  display:inline-flex;align-items:center;color:#afe48f;background:#263629;
+  opacity:1;font:600 13px/1.45 var(--pc-font);font-variant-numeric:tabular-nums;
+  padding:2px 7px;border-radius:7px;margin-inline:5px;
+}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) :is(body,.app,.app__inner, .main__inner) {
+  background-color:var(--pc-base)!important;
+}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) .header .header__main {
+  background-color:var(--pc-head)!important;
+  border-bottom:1px solid var(--pc-line)!important;
+  color:var(--pc-fg)!important;
+}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) .header .header__inner {
+  background-color:transparent!important;
+  font-family:var(--pc-font)!important;
+}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) .header .header__wrapper a {
+  font-family:var(--pc-font)!important;color:var(--pc-secondary)!important
+}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) .header .header__wrapper a:is(:hover,[aria-current="page"]) {
+  color:var(--pc-fg)!important;box-shadow:0 2px var(--pc-accent)
+}
+@media(min-width:1080px){
+  html[data-pc-skin="clean"] .app__inner:has(> .main):has(> .sidebar_right > [data-pc-dock]) {
+    width:min(93vw,1428px)!important;
+    max-width:none!important;min-width:0!important;
+    margin-inline:auto!important;display:grid!important;
+    grid-template-columns:minmax(0,1fr) clamp(322px,29.9vw,458px)!important;
+    align-items:start!important;column-gap:clamp(18px,2.1vw,32px)!important;
+    padding-inline:0!important;box-sizing:border-box!important;
+  }
+  html[data-pc-skin="clean"] .app__inner:has(> .main):has(> .sidebar_right > [data-pc-dock]) > :is(.main,.sidebar_right) {
+    float:none!important;box-sizing:border-box!important;width:100%!important;
+    min-width:0!important;max-width:none!important;margin:0!important;
+    padding:clamp(18px,2vw,28px) 0 0!important;grid-row:1;
+  }
+  html[data-pc-skin="clean"] .app__inner > .main {grid-column:1}
+  html[data-pc-skin="clean"] .app__inner > .sidebar_right {grid-column:2}
+  html[data-pc-skin="clean"] .app__inner > .main > .main__inner,
+  html[data-pc-skin="clean"] .app__inner > .sidebar_right > [data-pc-dock] {
+    width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;
+    padding:0!important;margin:0!important;
+  }
+  html[data-pc-skin="clean"] .header .header__inner {
+    width:min(93vw,1428px)!important;max-width:none!important;margin-inline:auto!important;box-sizing:border-box!important;
+  }
+}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) .stories-feed__container > article.story,
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) .page-story__story > article.story {
+  --pc-pad:clamp(16px,1.8vw,28px);
+  color:var(--pc-fg)!important;
+  background:var(--pc-card)!important;
+  border:1px solid var(--pc-stroke)!important;
+  border-radius:var(--pc-radius)!important;
+  box-shadow:0 6px 20px #00000014!important;
+  font-family:var(--pc-font)!important;
+  box-sizing:border-box!important;
+  margin-bottom:var(--pc-gap)!important;
+  overflow:visible!important;
+}
+/* The site may take the vote rail out of flow. Place both cells explicitly
+   so the post never occupies the votes' slot. A hidden rail takes no space. */
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) :is(.stories-feed__container, .page-story__story) > article.story:has(> .story__left + .story__main:not(.story__placeholder)):not([data-pc-hidden],[hidden],[aria-hidden="true"]) {
+  display:grid!important;
+  grid-template-columns:auto minmax(0,1fr)!important;
+  & > .story__left {
+    grid-area:1 / 1!important;
+    position:relative!important;inset:auto!important;
+    align-self:stretch!important;height:auto!important;
+    margin:calc(var(--pc-pad)*.65) 0!important;
+    width:clamp(76px,5.6vw,86px)!important;min-width:0!important;box-sizing:border-box!important;
+    background:none!important;
+    border:0!important;border-right:1px solid var(--pc-line)!important;
+    & > .story__scroll {margin-inline:auto}
+  }
+  & > .story__main {
+    grid-area:1 / 2!important;
+    justify-self:stretch!important;max-width:none!important;
+    border:0!important;box-shadow:none!important;
+  }
+}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) article.story > .story__main:not(.story__placeholder) {
+  width:auto!important;min-width:0!important;margin:0!important;box-sizing:border-box!important;
+  background:transparent!important;
+  padding:var(--pc-pad,20px) var(--pc-pad,20px) 0!important;
+}
+/* Pikabu owns the vote controls, including currentColor for their SVGs,
+   the active background, the count and hover/focus transitions. */
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) .story__header,
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) .story__content-wrapper {
+  background:transparent!important;color:var(--pc-fg)!important;padding:0!important;
+}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) .story__header .story__user {
+  color:var(--pc-secondary)!important;font-size:15px!important;
+}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) .story__user .story__user-link {
+  color:var(--pc-fg)!important;font-weight:650!important;font-family:var(--pc-font)!important;
+}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) .story__header .story__title {
+  margin:14px 0 10px!important;padding:0!important;
+  font:700 clamp(21px,1.98vw,31px)/1.25 var(--pc-font)!important;
+  letter-spacing:-.02em;color:var(--pc-fg)!important;overflow-wrap:anywhere;
+}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) .story__header .story__title-link {
+  color:inherit!important;font:inherit!important;letter-spacing:inherit!important;text-decoration:none!important;
+}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) article.story :is(.story__title-link,.story__user-link,.tags__tag):hover {
+  color:var(--pc-accent)!important;
+}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) article.story :is(.story__content,.story__content-inner,.story__content-inner p) {
+  font:400 clamp(16px,1.21vw,19px)/1.6 var(--pc-font)!important;
+  color:#e0e5e9!important;background-color:transparent!important;
+}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) article.story .story__content-inner > :first-child {margin-top:0!important}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) .story__content-inner .story-block_type_image img {
+  border-radius:12px;max-width:100%;
+}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) article.story .story__tags {
+  margin:16px 0 18px!important; padding:0!important;
+}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) article.story .tags__tag {
+  font:400 clamp(14px,1vw,16px)/1.5 var(--pc-font)!important;
+  color:var(--pc-secondary)!important;background:transparent!important;
+}
+html[data-pc-skin="clean"] article.story .story__tags .story__collapsed-tags-container {
+  gap:7px!important;
+}
+html[data-pc-skin="clean"] article.story .story__tags a.tags__tag {
+  background:#242a30!important;color:#c0cbd5!important;
+  padding:3px 10px!important;border-radius:8px!important;box-sizing:border-box;
+}
+html[data-pc-skin="clean"] article.story .story__tags a.tags__tag:hover {
+  color:var(--pc-accent)!important;background:#263629!important;
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) article.story :is(.story__title-link,.story__user-link,.tags__tag),
+  html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) .header .header__wrapper a {
+    transition:background-color .15s, color .15s, box-shadow .15s;
+  }
+}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) article.story :is(.story__footer,footer) {
+  box-sizing:border-box!important;
+  color:var(--pc-secondary)!important;background:transparent!important;border-top:1px solid var(--pc-line)!important;
+}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) :is(.sidebar-block,.page-story .comments,.page-story .comment) {
+  background-color:var(--pc-card)!important;color:var(--pc-fg)!important;border-color:var(--pc-stroke)!important;
+}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) .page-story .comment .comment__content {
+  font:400 16px/1.55 var(--pc-font);color:var(--pc-fg);
+}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) .page-story .comment .comment {
+  border-inline-start:1px solid var(--pc-stroke);
+}
+html:is([data-pc-skin="clean"],[data-pc-skin="minimal"]) .story__header a:focus-visible {
+  outline:2px solid var(--pc-accent);outline-offset:3px;
+}

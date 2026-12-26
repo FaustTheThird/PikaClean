@@ -1,0 +1,24 @@
+/* Collapse only the comment's own text. Protect newly inserted replies and
+   editors immediately, even before the comment observer runs. */
+html[data-pc-on][data-pc-comments] .comment :is(.comment__content,.comment__text,.comment__attachments,.comment__media,.comment__body)[data-pc-muted-comment]:not(.comment,.comment__children,.comment__form,form,input,textarea,select,[contenteditable],[role="textbox"]):not(:has(.comment,.comment__children,.comment__form,form,input,textarea,select,[contenteditable],[role="textbox"])) {
+  display:none !important;
+}
+html:not([data-pc-comments]) [data-pc-ui="comment-toggle"] { display:none !important }
+html[data-pc-comments] .comment [data-pc-ui="comment-toggle"] {
+  display:inline-flex; align-items:center; gap:8px; max-width:100%;
+  margin:4px 0; padding:6px 11px; border:1px solid currentColor; border-radius:9px;
+  background:transparent; color:inherit; font:500 14px/1.45 "Segoe UI",sans-serif;
+  text-align:left; cursor:pointer; opacity:.78;
+}
+html[data-pc-comments] .comment [data-pc-ui="comment-toggle"]:is(:hover,:focus-visible) {
+  opacity:1; text-decoration:underline; text-underline-offset:3px;
+}
+html [data-pc-ui="picker"] {
+  all:initial !important; display:block !important; position:fixed !important; inset:0 !important;
+  z-index:2147483647 !important; cursor:crosshair !important; pointer-events:auto !important;
+  background:rgba(12,17,21,.14) !important;
+}
+html [data-pc-preview] {
+  outline:3px solid #a1e77c !important; outline-offset:2px !important;
+  box-shadow:inset 0 0 0 3px #162b17, 0 0 0 6px #162b17 !important;
+}

@@ -1,0 +1,8 @@
+/* No note content or saved URLs are placed in these page-level hosts. */
+html[data-pc-on] [data-pc-ui="note"] {
+  display:inline-block;vertical-align:middle;flex:0 1 auto;min-width:0;
+  max-width:min(160px,24vw);margin-inline:4px;
+}
+html [data-pc-ui="library"] {display:block;width:0;height:0}
+html [data-pc-ui="library-selection"] {position:fixed;display:block;z-index:2147483646}
+html:not([data-pc-on]) :is([data-pc-ui="note"],[data-pc-ui="library-selection"]){display:none!important}
